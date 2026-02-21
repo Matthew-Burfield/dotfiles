@@ -1,0 +1,105 @@
+{
+    "layer": "top", // Waybar at top layer
+    "position": "top", // Waybar position (top|bottom|left|right)
+    // "width": 1280, // Waybar width
+    // Choose the order of the modules
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "network", "custom/mako", "battery", "cpu", "memory", "custom/power"],
+
+    "hyprland/workspaces": {
+      "format": "{icon}",
+      "on-click": "activate",
+      "format-icons": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "urgent": "",
+        "default": ""
+      },
+      "sort-by-number": true
+    },
+
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%I:%M %p · %A %B %e}"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-muted": "",
+        "format-icons": {
+          "headphone": "",
+          "default": ["", "", " "]
+        },
+        "states": {
+          "max": 90,
+          "high": 70,
+          "mid": 50,
+          "low": 30,
+          "mute": 10,
+        },
+        "scroll-step": 5,
+        "on-click": "audio-output",
+        "on-click-right": "pavucontrol"
+    },
+    "network": {
+        "format-wifi": " ",
+        "format-ethernet": "󰈀 ",
+        "format-disconnected": "󰖪 ",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "on-click": "nm-connection-editor"
+    },
+    "custom/mako": {
+        "format": "󰂚 {}",
+        "interval": 2,
+        "exec": "makoctl list | wc -l",
+        "exec-if": "which makoctl",
+        "on-click": "makoctl restore",
+        "on-click-right": "makoctl dismiss --all",
+        "tooltip": true
+    },
+    "custom/music": {
+        "format-icons": {
+            "spotify": " ",
+            "default": " "
+        },
+        "escape": true,
+        "interval": 5,
+        "tooltip": false,
+        "exec": "playerctl metadata --format='{{ title }}'",
+        "on-click": "playerctl play-pause",
+        "max-length": 50
+    },
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 20
+        },
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format": "{icon} {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{capacity} ({timeTo})"
+    },
+
+    "cpu": {
+        "interval": 15,
+        "format": " {}%",
+        "max-length": 10
+    },
+    "memory": {
+        "interval": 30,
+        "format": " {}%",
+        "max-length": 10
+    },
+    
+    "custom/power": {
+        "tooltip": false,
+        "on-click": "~/.local/bin/wlogout-responsive",
+        "format": " "
+    }
+}

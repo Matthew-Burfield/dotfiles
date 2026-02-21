@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# Check if youtube music window exists
+WIN_ID=$(hyprctl clients -j | jq -r '
+  .[] 
+  | select(
+      (.workspace.name == "special:music") 
+      and (.initialTitle == "music.apple.com_/")
+    ) 
+  | .id' | head -n1)
+
+if [[ -z "$WIN_ID" ]]; then
+  # Launch Chromium Youtube Music app
+  chromium \
+    --user-data-dir=$HOME/.config/apple-music \
+    --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115 Safari/537.36" \
+    --app=https://music.apple.com \
+    --no-first-run \
+    --no-default-browser-check \
+    --disable-notifications \
+    --disable-translate \
+    --disable-hang-monitor \
+    --disable-background-networking \
+    --disable-sync \
+    --disable-component-update \
+    --disable-popup-blocking \
+    --disable-extensions \
+    --disable-features=TranslateUI \
+    --disable-background-timer-throttling \
+    --disable-breakpad \
+    --disable-client-side-phishing-detection \
+    --disable-default-apps \
+    --disable-prompt-on-repost \
+    --disable-web-resources \
+    --disable-features=DialMediaRouteProvider \
+    --disable-features=OptimizationHints \
+    --disable-renderer-backgrounding \
+    --disable-ipc-flooding-protection \
+    --disable-backgrounding-occluded-windows \
+    --disable-domain-reliability \
+    --disable-print-preview \
+    --disable-session-crashed-bubble \
+    --disable-translate-new-ux \
+    --disable-gpu \
+    --disable-software-rasterizer &
+fi
+
+# Toggle the special workspace
+hyprctl dispatch togglespecialworkspace music

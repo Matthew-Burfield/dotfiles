@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Find the first workspace on DP-6
+ws=$(hyprctl workspaces -j | jq -r '.[] | select(.monitor == "DP-6") | .id' | head -n 1)
+
+if [ -n "$ws" ]; then
+  hyprctl dispatch workspace "$ws"
+fi
+
+# Then run the command passed to the script
+"$@"

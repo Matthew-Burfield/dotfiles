@@ -1,0 +1,104 @@
+@import "mocha.css";
+
+* {
+  font-family: FantasqueSansMono Nerd Font;
+  font-size: 17px;
+  min-height: 0;
+}
+
+#waybar {
+  background: transparent;
+  color: @text;
+  margin: 10px;
+}
+
+#workspaces {
+  border-radius: 10px;
+  background-color: @surface0;
+}
+
+#workspaces button {
+  color: @lavender;
+}
+
+#workspaces button.active {
+  color: @sky;
+}
+
+#workspaces button:hover {
+  color: @sapphire;
+}
+
+.module {
+  background-color: @surface0;
+  padding: 8px 12px;
+  border: none;
+}
+
+/** LEFT SIDE **/
+/** CENTER **/
+#clock {
+  color: @blue;
+  border-radius: 10px;
+}
+
+/** RIGHT SIDE **/
+
+#pulseaudio {
+  color: @red;
+  border-radius: 10px 0px 0px 10px;
+}
+
+#pulseaudio.max {
+  color: @maroon;
+}
+#pulseaudio.high {
+  color: @peach;
+}
+#pulseaudio.mid {
+  color: @yellow;
+}
+#pulseaudio.low {
+  color: @pink;
+}
+#pulseaudio.mute {
+  color: @rosewater;
+}
+
+#network {
+  color: @blue;
+}
+
+#custom-mako {
+  color: @sky;
+}
+
+#battery {
+  color: @green;
+}
+
+#battery.charging {
+  color: @green;
+}
+
+#battery.warning:not(.charging) {
+  color: @red;
+}
+
+/* #custom-music { */
+/*   color: @mauve; */
+/*   border-radius: 1rem; */
+/* } */
+
+#cpu {
+  color: @yellow;
+}
+
+#memory {
+  color: @peach;
+}
+
+#custom-power {
+  color: @red;
+  border-radius: 0px 10px 10px 0px;
+}

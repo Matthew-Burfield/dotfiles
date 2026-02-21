@@ -1,0 +1,29 @@
+#!/bin/bash
+# ~/.local/bin/volume-control
+
+# Get current volume
+CURRENT_VOLUME=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1)
+
+# Create volume options in 5% increments
+VOLUME_OPTIONS=""
+CURRENT_ROW=0
+ROW_COUNT=0
+for vol in $(seq 0 5 100); do
+  if [[ $vol -eq $CURRENT_VOLUME ]]; then
+    VOLUME_OPTIONS+="🔊 ${vol}% (current)\n"
+    CURRENT_ROW=$ROW_COUNT
+  else
+    VOLUME_OPTIONS+="🔊 ${vol}%\n"
+  fi
+  ((ROW_COUNT++))
+done
+
+# Show volume menu with current volume pre-selected
+VOLUME_CHOICE=$(echo -e "$VOLUME_OPTIONS" | rofi -dmenu -i -p "Volume: ${CURRENT_VOLUME}%" -selected-row $CURRENT_ROW -theme-str 'window {width: 250px;} listview {lines: 10;}')
+
+if [[ -n "$VOLUME_CHOICE" ]]; then
+  # Extract volume number from choice
+  VOLUME=$(echo "$VOLUME_CHOICE" | grep -Po '\d+')
+  pactl set-sink-volume @DEFAULT_SINK@ "${VOLUME}%"
+  notify-send "Volume" "Set to ${VOLUME}%" -i audio-volume-high
+fi

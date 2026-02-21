@@ -1,0 +1,5 @@
+# Set my preferred editor
+export EDITOR=nvim
+export VISUAL=nvim
+
+. "$HOME/.cargo/env"

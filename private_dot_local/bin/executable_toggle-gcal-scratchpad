@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Check if GCal window exists
+WIN_ID=$(hyprctl clients -j | jq -r '
+  .[] 
+  | select(
+      (.workspace.name == "special:gcal") 
+      and (.initialTitle == "calendar.google.com_/")
+    ) 
+  | .id' | head -n1)
+
+if [[ -z "$WIN_ID" ]]; then
+  # Launch Chromium GCal app
+  chromium --user-data-dir=$HOME/.config/chromium-gcal --app=https://calendar.google.com &
+fi
+
+# Toggle the special workspace
+hyprctl dispatch togglespecialworkspace gcal

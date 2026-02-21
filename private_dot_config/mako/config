@@ -1,0 +1,15 @@
+# Colors
+
+background-color=#eff1f5
+text-color=#4c4f69
+border-color=#fe640b
+progress-color=over #ccd0da
+
+[urgency=high]
+border-color=#fe640b
+
+[app-name=nm-applet]
+default-timeout=5000
+
+[app-name=NetworkManager]
+default-timeout=5000

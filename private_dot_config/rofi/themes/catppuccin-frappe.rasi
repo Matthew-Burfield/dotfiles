@@ -1,0 +1,2 @@
+@import "templates/catppuccin-theme-frappe"
+@import "templates/catppuccin-base"

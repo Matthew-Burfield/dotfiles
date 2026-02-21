@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# List all Hyprland windows and jump to the selected one
+# Requires: hyprctl, jq; uses rofi if present, otherwise falls back to fzf.
+
+set -euo pipefail
+
+# Pick menu tool
+if command -v rofi >/dev/null 2>&1; then
+  MENU_CMD=(rofi -dmenu -i -p "Switch to window"
+    -theme-str 'window {width: 1000px;} listview {lines: 18;}')
+else
+  MENU_CMD=(fzf --prompt='Switch to window > ' --height=40% --reverse --cycle)
+fi
+
+# Build list: address | workspace | monitor | class | title
+# Notes:
+# - Includes special workspaces (they appear by name via Hyprland’s JSON)
+# - Sanitizes nulls and newlines/tabs so the menu stays tidy
+mapfile -t LINES < <(
+  hyprctl -j clients | jq -r '
+    map(select(.mapped == true))
+    | sort_by(.workspace.id // 9999, .at[1] // 0, .at[0] // 0)[]
+    | .address as $addr
+    | (.workspace.name // (.workspace.id|tostring) // "unknown") as $ws
+    | (.monitor // 0) as $mon
+    | (.class  // "") as $class
+    | (.title  // "") as $title
+    | ($title | gsub("[\n\r\t]"; " ")) as $t
+    | ($class | gsub("[\n\r\t]"; " ")) as $c
+    | ($addr|tostring) + " | " + $ws + " | m:" + ($mon|tostring) + " | " + $c + " | " + $t
+  '
+)
+
+# No windows? bail gracefully
+if [[ ${#LINES[@]} -eq 0 ]]; then
+  command -v notify-send >/dev/null 2>&1 &&
+    notify-send -t 2000 "Hyprland" "No windows found"
+  exit 0
+fi
+
+CHOICE="$(printf '%s\n' "${LINES[@]}" | "${MENU_CMD[@]}")" || exit 0
+[[ -n "${CHOICE:-}" ]] || exit 0
+
+ADDR="${CHOICE%% | *}" # everything before the first " | "
+hyprctl dispatch focuswindow "address:$ADDR"
+
+# Optional niceties (uncomment if you like):
+# hyprctl dispatch bringactivetotop
+# hyprctl dispatch centerwindow 0

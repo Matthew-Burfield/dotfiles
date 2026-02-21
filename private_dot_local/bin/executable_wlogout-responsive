@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Get the width of the active monitor using hyprctl
+width=$(hyprctl monitors -j | jq '.[] | select(.focused == true) | .width')
+
+# Set default margins (for laptop)
+top=230
+bottom=230
+left=230
+right=230
+
+# Adjust for ultrawide
+if [ "$width" -gt 5000 ]; then
+  left=1500
+  right=1500
+fi
+
+# Launch wlogout with dynamic margins
+wlogout --margin-top $top --margin-bottom $bottom --margin-left $left --margin-right $right

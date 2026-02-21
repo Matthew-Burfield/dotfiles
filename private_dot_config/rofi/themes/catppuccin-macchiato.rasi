@@ -1,0 +1,3 @@
+@import "templates/catppuccin-theme-macchiato"
+@import "templates/catppuccin-base"
+
